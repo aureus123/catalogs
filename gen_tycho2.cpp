@@ -125,7 +125,7 @@ void readCrossFile(
                 // omit identifications with zero distance (bug) or too far away
                 continue;
             }
-            for (int i = 0; i < DMstars; i++) {
+            for (int i = 0; i < CPDstars; i++) {
                 if (CPDstar[i].declRef == cpdDeclRef && CPDstar[i].numRef == cpdNumRef) {
                     strncpy(dmStringCPD[i], targetRef, STRING_SIZE);
                     break;
@@ -494,7 +494,7 @@ int main(int argc, char** argv) {
             readField(buffer, cell, 50, 7);
             pmDecl = atof(cell);
             
-            pmRA /= 1000 * 3600 * dcos(epDecl); /* conversion de mas/yr a grados/yr (juliano) */
+            pmRA /= 1000 * 3600 * dcos(Decl); /* conversion de mas/yr a grados/yr (juliano) */
             pmDecl /= 1000 * 3600; /* conversion de mas/yr a grados/yr (juliano) */
         }
 
