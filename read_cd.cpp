@@ -5,6 +5,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
 #include "read_dm.h"
 #include "misc.h"
@@ -282,12 +283,14 @@ void readDM(const char *filename)
  * Aquí (x, y, z) son las coord rectangulares en 1875.
  * También se pasa la declinación target para acelerar la búsqueda.
  * (nota: se asume que las estrellas vienen ordenadas por declinación)
+ * Se compara el coseno de la distancia (calcCosDistance) y sólo para la elegida se calcula
+ * la distancia con calcAngularDistance.
  * minDistanceOutput debe ser una cota de la distancia a buscar.
  * El resultado se almacena en (cdIndexOutput, minDistanceOutput).
 */
 void findDMByCoordinates(double x, double y, double z, double decl, int *cdIndexOutput, double *minDistanceOutput) {
     int cdIndex = -1;
-    double minDistance = *minDistanceOutput;
+    double maxCos = arcsecToCosDistance(*minDistanceOutput);
     
     if (CDstars > 0) {
         decl = fabs(decl);
@@ -304,13 +307,13 @@ void findDMByCoordinates(double x, double y, double z, double decl, int *cdIndex
         }
 
         for (int i = firstIndex; i < secondIndex; i++) {
-            double dist = 3600.0 * calcAngularDistance(x, y, z, CDstar[i].x, CDstar[i].y, CDstar[i].z);
-            if (minDistance > dist) {
+            double cosdist = calcCosDistance(x, y, z, CDstar[i].x, CDstar[i].y, CDstar[i].z);
+            if (cosdist > maxCos) {
                 cdIndex = i;
-                minDistance = dist;
+                maxCos = cosdist;
             }
         }
     }
     *cdIndexOutput = cdIndex;
-    *minDistanceOutput = minDistance;
+    if (cdIndex != -1) *minDistanceOutput = 3600.0 * calcAngularDistance(x, y, z, CDstar[cdIndex].x, CDstar[cdIndex].y, CDstar[cdIndex].z);
 }

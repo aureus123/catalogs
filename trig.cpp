@@ -92,15 +92,58 @@ double calcCosDistance(double x1, double y1, double z1, double x2, double y2, do
 }
 
 /*
+ * Método para calcAngularDistance (dejar sólo una de las tres líneas sin comentar):
+ *   ARCCOS           - acos del producto escalar. Exacto; pierde precisión bajo ~0.01" (por defecto).
+ *   HAVERSINE        - fórmula del semiverseno con (RA, Decl). Exacta y precisa a distancias pequeñas.
+ *   EQUIRRECTANGULAR - aproximación plana: sqrt((dRA cos(Decl media))^2 + dDecl^2). Sólo válida
+ *                      para distancias pequeñas y lejos de los polos.
+ */
+#define ARCCOS
+// #define HAVERSINE
+// #define EQUIRRECTANGULAR
+
+/*
  * calcAngularDist - calcula la distancia angular entre 2 coordenadas de la esfera unidad
  * puede ir de 0 a 180 grados
  */
 double calcAngularDistance(double x1, double y1, double z1, double x2, double y2, double z2)
 {
+#if defined(ARCCOS)
 	double cosdist = calcCosDistance(x1, y1, z1, x2, y2, z2);
 	if (cosdist < -1.0) cosdist = -1.0;
 	if (cosdist > 1.0) cosdist = 1.0;
 	return acos(cosdist) * 180.0 / PI;
+#else
+	/* coordenadas esféricas, en radianes */
+	double ra1 = atan2(y1, x1), decl1 = atan2(z1, sqrt(x1*x1 + y1*y1));
+	double ra2 = atan2(y2, x2), decl2 = atan2(z2, sqrt(x2*x2 + y2*y2));
+	double dra = ra2 - ra1;
+	if (dra > PI) dra -= 2.0 * PI;   /* diferencia en RA dentro de [-180, 180] grados */
+	if (dra < -PI) dra += 2.0 * PI;
+	double ddecl = decl2 - decl1;
+#if defined(HAVERSINE)
+	double sdecl = sin(ddecl / 2.0), sra = sin(dra / 2.0);
+	double h = sdecl*sdecl + cos(decl1) * cos(decl2) * sra*sra;
+	if (h > 1.0) h = 1.0;
+	return 2.0 * asin(sqrt(h)) * 180.0 / PI;
+#elif defined(EQUIRRECTANGULAR)
+	double dx = dra * cos((decl1 + decl2) / 2.0);
+	return sqrt(dx*dx + ddecl*ddecl) * 180.0 / PI;
+#else
+#error "Define ARCCOS, HAVERSINE or EQUIRRECTANGULAR"
+#endif
+#endif
+}
+
+/*
+ * arcsecToCosDistance - convierte una cota de distancia (arcsec) a coseno, para comparar
+ * directamente contra calcCosDistance sin evaluar acos (a mayor coseno, menor distancia).
+ * Cotas de 180 grados o más (p.ej. HUGE_NUMBER) devuelven -2, que admite cualquier estrella.
+ */
+double arcsecToCosDistance(double arcsec)
+{
+	if (arcsec >= 180.0 * 3600.0) return -2.0;
+	return cos(arcsec / 3600.0 * PI / 180.0);
 }
 
 /*

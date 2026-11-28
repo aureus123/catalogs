@@ -5,6 +5,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
 #include "read_dm.h"
 #include "misc.h"
@@ -23,6 +24,21 @@ static int reindexByIndex[MAXDMSTAR];
    más de una (por suppl) se utiliza la lista enlazada */
 static int mapBDNorthIndex[MAX_DECL_NORTH][MAX_NUM];
 static int mapBDSouthIndex[MAX_DECL_SOUTH][MAX_NUM];
+
+/* Rango de índices [zoneFirst, zoneEnd) de cada zona de declinación, para acelerar
+   la búsqueda por coordenadas. La zona se indexa con la clave k = floor(decl) de su
+   intervalo [k, k+1): +N -> N, -00 -> -1, -01 -> -2 (así +00 y -00 quedan separadas).
+   Se asume (y se verifica al leer) que las estrellas de cada zona son contiguas. */
+#define ZONE_KEY_MIN (-MAX_DECL_SOUTH)
+#define ZONE_KEY_MAX (MAX_DECL_NORTH - 1)
+#define ZONE_SLOTS (ZONE_KEY_MAX - ZONE_KEY_MIN + 1)
+#define ZONE_MARGIN 0.2 /* grados; cubre 60" de búsqueda y estrellas hasta ~2' fuera de su zona */
+static int zoneFirst[ZONE_SLOTS];
+static int zoneEnd[ZONE_SLOTS];
+
+static int zoneKey(bool signRef, int declRef) {
+    return signRef ? -abs(declRef) - 1 : declRef;
+}
 
 /*
  * getBDStars - devuelve la cantidad de estrellas de BD leidas
@@ -149,6 +165,11 @@ void readDM(const char *filename)
         }
     }
  
+    for (int k = 0; k < ZONE_SLOTS; k++) {
+        zoneFirst[k] = -1;
+        zoneEnd[k] = -1;
+    }
+
     BDstars = 0;
     while (fgets(buffer, 1023, stream) != NULL) {
         /* lee la zona de declinacion (es necesario también conocer el signo para
@@ -235,6 +256,18 @@ void readDM(const char *filename)
         BDstar[BDstars].z = z;
         BDstar[BDstars].next = -1;
 
+        /* registra el rango de índices de la zona (deben ser contiguos) */
+        int zoneSlot = zoneKey(zoneSign, declRef) - ZONE_KEY_MIN;
+        if (zoneSlot < 0 || zoneSlot >= ZONE_SLOTS) bye("Zone error!");
+        if (zoneFirst[zoneSlot] == -1) {
+            zoneFirst[zoneSlot] = BDstars;
+        } else if (zoneEnd[zoneSlot] != BDstars) {
+            printf("Zone %c%02d is not contiguous (BD %d°%d)\n",
+                zoneSign ? '-' : '+', abs(declRef), declRef, numRef);
+            exit(1);
+        }
+        zoneEnd[zoneSlot] = BDstars + 1;
+
         /* si ya hay otra de misma identificación, la enlaza */
         int index = getDMindex(zoneSign, declRef, numRef);
         if (index == -1) {
@@ -274,23 +307,36 @@ void readDM(const char *filename)
     fclose(stream);
 }
 
-/* 
+/*
  * findDMByCoordinates - busca la estrella BD más cercana
- * Aquí (x, y, z) son las coord rectangulares en 1855.
- * (aquí "decl" aun no está implementado y no se utiliza)
+ * Aquí (x, y, z) son las coord rectangulares en 1855 y decl la declinación 1855 (con signo).
+ * Sólo se recorren las zonas que intersecan [decl - ZONE_MARGIN, decl + ZONE_MARGIN].
+ * Se compara el coseno de la distancia (calcCosDistance) y sólo para la elegida se calcula
+ * la distancia con calcAngularDistance.
  * minDistanceOutput debe ser una cota de la distancia a buscar.
  * El resultado se almacena en (bdIndexOutput, minDistanceOutput).
+ * Ante empates se elige el menor índice (igual que un recorrido completo).
 */
 void findDMByCoordinates(double x, double y, double z, double decl, int *bdIndexOutput, double *minDistanceOutput) {
     int bdIndex = -1;
-    double minDistance = *minDistanceOutput;
-	for (int i = 0; i < BDstars; i++) {
-        double dist = 3600.0 * calcAngularDistance(x, y, z, BDstar[i].x, BDstar[i].y, BDstar[i].z);
-        if (minDistance > dist) {
-        	bdIndex = i;
-        	minDistance = dist;
+    double maxCos = arcsecToCosDistance(*minDistanceOutput);
+
+    int firstKey = (int) floor(decl - ZONE_MARGIN);
+    int lastKey = (int) floor(decl + ZONE_MARGIN);
+    if (firstKey < ZONE_KEY_MIN) firstKey = ZONE_KEY_MIN;
+    if (lastKey > ZONE_KEY_MAX) lastKey = ZONE_KEY_MAX;
+
+    for (int k = firstKey; k <= lastKey; k++) {
+        int slot = k - ZONE_KEY_MIN;
+        if (zoneFirst[slot] == -1) continue;
+        for (int i = zoneFirst[slot]; i < zoneEnd[slot]; i++) {
+            double cosdist = calcCosDistance(x, y, z, BDstar[i].x, BDstar[i].y, BDstar[i].z);
+            if (cosdist > maxCos || (cosdist == maxCos && bdIndex != -1 && i < bdIndex)) {
+                bdIndex = i;
+                maxCos = cosdist;
+            }
         }
     }
     *bdIndexOutput = bdIndex;
-    *minDistanceOutput = minDistance;
+    if (bdIndex != -1) *minDistanceOutput = 3600.0 * calcAngularDistance(x, y, z, BDstar[bdIndex].x, BDstar[bdIndex].y, BDstar[bdIndex].z);
 }

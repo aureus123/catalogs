@@ -447,12 +447,14 @@ void sortPPM() {
  * findPPMByCoordinates - busca la estrella PPM más cercana
  * Aquí (x, y, z) son las coord rectangulares en el año target.
  * También se pasa la declinación target para acelerar la búsqueda.
+ * Se compara el coseno de la distancia (calcCosDistance) y sólo para la elegida se calcula
+ * la distancia con calcAngularDistance.
  * minDistanceOutput debe ser una cota de la distancia a buscar.
  * El resultado se almacena en (ppmIndexOutput, minDistanceOutput).
  */
 void findPPMByCoordinates(double x, double y, double z, double decl, int *ppmIndexOutput, double *minDistanceOutput) {
   int ppmIndex = -1;
-  double minDistance = *minDistanceOutput;
+  double maxCos = arcsecToCosDistance(*minDistanceOutput);
   
   if (PPMstars > 0) {
     decl += 90.0; // convertimos a distancia polar
@@ -467,15 +469,15 @@ void findPPMByCoordinates(double x, double y, double z, double decl, int *ppmInd
     //printf("Polar = %.2f (decl = %.2f), firstIndex = %d, secondIndex = %d\n", decl, decl-90.0, firstIndex, secondIndex);
 
     for (int i = firstIndex; i < secondIndex; i++) {
-      double dist = 3600.0 * calcAngularDistance(x, y, z, PPMstar[i].x, PPMstar[i].y, PPMstar[i].z);
-      if (minDistance > dist) {
+      double cosdist = calcCosDistance(x, y, z, PPMstar[i].x, PPMstar[i].y, PPMstar[i].z);
+      if (cosdist > maxCos) {
         ppmIndex = i;
-        minDistance = dist;
+        maxCos = cosdist;
       }
     }
   }
   *ppmIndexOutput = ppmIndex;
-  *minDistanceOutput = minDistance;
+  if (ppmIndex != -1) *minDistanceOutput = 3600.0 * calcAngularDistance(x, y, z, PPMstar[ppmIndex].x, PPMstar[ppmIndex].y, PPMstar[ppmIndex].z);
 }
 
 /*

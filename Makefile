@@ -4,6 +4,7 @@
 CC = g++
 
 CCOPT = -Wall
+CCFLAGS = -O2
 CCLNFLAGS = -L wcstools-3.9.7/libwcs/ -lwcs
 
 all: compare_ppm compare_agk compare_cpd compare_ppm_bd cross_north cross_south cross_gc compare_sd compare_cd gen_tycho2_north gen_tycho2_south gen_tycho2_south_alt mag_cd mag_bd transform cross_txt
