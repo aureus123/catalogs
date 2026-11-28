@@ -56,7 +56,10 @@ Python for doing photometry, see [README.md](estim/README.md).
 🚰 Sources of WCSTools 3.9.7 from http://tdc-www.harvard.edu/wcstools should be downloaded to wcstools-3.9.7 folder, and compiled.
 The routine "wcsconp" is used for transforming coordinates.
 
-🚰 Some experiments require having GSC catalog and source files in the gsc folder.
+🚰 Optionally, the GSC catalog can be placed in the gsc folder (region files in gsc/N0000 ... gsc/S8230 and
+gsc/bin/regions.bin). The Makefile detects it and enables GSC searches (used as a fallback when no PPM star
+is near a target); otherwise the tools are compiled and run without GSC searches. The GSC tool sources and
+binary (gsc/src, gsc/bin/gsc) are only needed if GSC_TOOL is selected in find_gsc.cpp.
 
 🚰 *gen_tycho2* tools require having Tycho-2 catalog, see the
 Instructions [here](tycho2/README.md).

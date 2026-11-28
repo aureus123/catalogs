@@ -1037,88 +1037,84 @@ Stars read from PPM: 468861
      Register U 5145: 11h 58m 54s54 -32°10'27"7
 44) Warning: U 5769 is FAR from Lal 25372 (dist = 179.2 arcsec).
      Register U 5769: 13h 38m 39s84 +15°38'48"7
-45) Warning: U 5860 is ALONE (no PPM / CD / CPD / GSC star near it).
-     Register U 5860: 13h 49m 28s41 +25°12'58"7
-  Note: nearest PPM 102967 at 439.1 arcsec.
-  Note: no CD/CPD coverage for stars below 18°.
-46) Warning: U 6014 is ALONE (no PPM / CD / CPD / GSC star near it).
+45) Warning: U 6014 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 6014: 14h 11m 58s08 -13°03'44"2
   Note: nearest PPM 717530 at 192.8 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-47) Warning: U 6015 is ALONE (no PPM / CD / CPD / GSC star near it).
+46) Warning: U 6015 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 6015: 14h 11m 58s24 -13°03'44"2
   Note: nearest PPM 717530 at 194.5 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-48) Warning: U 6744 (vmag = 8.0) has a near PPM 231150 star (vmag = 3.4) with a different magnitude (delta = 4.6).
-49) Warning: U 6869 (vmag = 9.2) has a near CD with dif. magnitude (delta = 5.8). Check dpl.
+47) Warning: U 6744 (vmag = 8.0) has a near PPM 231150 star (vmag = 3.4) with a different magnitude (delta = 4.6).
+48) Warning: U 6869 (vmag = 9.2) has a near CD with dif. magnitude (delta = 5.8). Check dpl.
      Register CD -25°11485 (en 16h):  3.4 | 13m37.2s | 17.1'     (pag. 215)
-50) Warning: U 6875 is ALONE (no PPM / CD / CPD / GSC star near it).
+49) Warning: U 6875 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 6875: 16h 13m 03s71 +79°35'02"0
   Note: nearest PPM 9102 at 64.8 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-51) Warning: U 7286 (vmag = 8.0) has a near PPM 400225 star (vmag = 3.6) with a different magnitude (delta = 4.4).
-52) Warning: U 7584 is ALONE (no PPM / CD / CPD / GSC star near it).
+50) Warning: U 7286 (vmag = 8.0) has a near PPM 400225 star (vmag = 3.6) with a different magnitude (delta = 4.4).
+51) Warning: U 7584 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 7584: 17h 43m 04s87 +36°35'31"9
   Note: nearest PPM 80593 at 43.8 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-53) Warning: U 8013 is ALONE (no PPM / CD / CPD / GSC star near it).
+52) Warning: U 8013 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 8013: 18h 25m 13s00 +61°08'55"0
   Note: nearest PPM 20924 at 110.5 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-54) Warning: U 8279 is FAR from L 7990 (dist = 1212.7 arcsec).
+53) Warning: U 8279 is FAR from L 7990 (dist = 1212.7 arcsec).
      Register U 8279: 18h 57m 23s88 -38°00'23"1
-55) Warning: U 8289 (vmag = 9.2) has a near PPM 235507 star (vmag = 5.8) with a different magnitude (delta = 3.4).
-56) Warning: U 8380 is ALONE (no PPM / CD / CPD / GSC star near it).
+54) Warning: U 8289 (vmag = 9.2) has a near PPM 235507 star (vmag = 5.8) with a different magnitude (delta = 3.4).
+55) Warning: U 8380 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 8380: 19h 08m 45s66 +38°47'49"5
   Note: nearest PPM 82539 at 30.6 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-57) Warning: U 8430 is ALONE (no PPM / CD / CPD / GSC star near it).
+56) Warning: U 8430 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 8430: 19h 13m 07s60 +05°26'26"3
   Note: nearest PPM 167638 at 362.5 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-58) Warning: U 8582 is ALONE (no PPM / CD / CPD / GSC star near it).
+57) Warning: U 8582 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 8582: 19h 28m 46s01 +19°29'31"3
   Note: nearest PPM 136538 at 33.4 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-59) Warning: U 9266 (vmag = 8.0) has a near CD with dif. magnitude (delta = 3.7). Check dpl.
+58) Warning: U 9266 (vmag = 8.0) has a near CD with dif. magnitude (delta = 3.7). Check dpl.
      Register CD -25°15018 (en 20h):  4.3 | 38m41.5s | 42.5'     (pag. 227)
-60) Warning: U 9320 (vmag = 6.6) has a near CD with dif. magnitude (delta = 3.4). Check dpl.
+59) Warning: U 9320 (vmag = 6.6) has a near CD with dif. magnitude (delta = 3.4). Check dpl.
      Register CD -41°14265 (en 20h):  10.0 | 43m30.7s | 22.2'     (pag. 535)
-61) Warning: U 9464 is FAR from L 8690 (dist = 287.2 arcsec).
+60) Warning: U 9464 is FAR from L 8690 (dist = 287.2 arcsec).
      Register U 9464: 20h 58m 55s65 -23°42'29"7
-62) Warning: U 9469 is FAR from L 8693 (dist = 618.0 arcsec).
+61) Warning: U 9469 is FAR from L 8693 (dist = 618.0 arcsec).
      Register U 9469: 20h 59m 50s99 -37°48'16"0
-63) Warning: U 9474 is ALONE (no PPM / CD / CPD / GSC star near it).
+62) Warning: U 9474 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 9474: 21h 00m 33s86 +38°03'18"6
   Note: nearest PPM 86045 at 50.5 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-64) Warning: U 9729 is FAR from L 8889 (dist = 435.8 arcsec).
+63) Warning: U 9729 is FAR from L 8889 (dist = 435.8 arcsec).
      Register U 9729: 21h 33m 52s22 -33°08'30"3
-65) Warning: U 9977 is ALONE (no PPM / CD / CPD / GSC star near it).
+64) Warning: U 9977 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 9977: 22h 01m 48s71 +53°02'43"1
   Note: nearest PPM 40235 at 77.5 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-66) Warning: U 10130 is ALONE (no PPM / CD / CPD / GSC star near it).
+65) Warning: U 10130 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 10130: 22h 19m 30s35 +38°30'51"1
   Note: nearest PPM 87756 at 37.6 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-67) Warning: U 10277 is ALONE (no PPM / CD / CPD / GSC star near it).
+66) Warning: U 10277 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 10277: 22h 37m 25s65 -14°20'33"5
   Note: nearest PPM 240690 at 56.5 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-68) Warning: U 10436 is ALONE (no PPM / CD / CPD / GSC star near it).
+67) Warning: U 10436 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 10436: 22h 56m 52s96 -36°39'16"0
   Note: nearest PPM 400306 at 54.6 arcsec.
-69) Warning: U 10664 is ALONE (no PPM / CD / CPD / GSC star near it).
+68) Warning: U 10664 is ALONE (no PPM / CD / CPD / GSC star near it).
      Register U 10664: 23h 22m 48s36 +07°00'54"4
   Note: nearest PPM 174137 at 119.2 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
 Available USNO stars = 10716
 Stars from USNO with Lacaille = 1404, Brisbane = 9, Lalande = 575, Taylor = 8 and OA = 1202
-Stars from USNO identified with PPM = 10495, GSC-PPM = 172, CD = 4226 and CPD = 4603
+Stars from USNO identified with PPM = 10495, GSC-PPM = 173, CD = 4226 and CPD = 4603
 RSME of distance (arcsec) = 2.71  among a total of 10495 stars
 RSME of visual magnitude = 0.64630  among a total of 5401 stars
-Errors logged = 69
+Errors logged = 68
 Doubles found in U catalog: 97 (saved to results/doubles/usno.csv)
 
 ***************************************

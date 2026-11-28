@@ -1364,33 +1364,32 @@ Stars read from PPM: 468861
 109) Warning: BAC 6542 is ALONE (nearest PPM star at 463.7 arcsec).
 110) Warning: BAC 6725 is ALONE (nearest PPM star at 933.5 arcsec).
 111) Warning: BAC 6770 is ALONE (nearest PPM star at 159.9 arcsec).
-112) Warning: BAC 6775 is ALONE (nearest PPM star at 164.7 arcsec).
-113) Warning: BAC 6793 is ALONE (nearest PPM star at 335.6 arcsec).
-114) Warning: BAC 6797 is ALONE (nearest PPM star at 134.6 arcsec).
-115) Warning: BAC 6898 is ALONE (nearest PPM star at 484.2 arcsec).
-116) Warning: BAC 6917 is ALONE (nearest PPM star at 234.4 arcsec).
-117) Warning: BAC 7003 is ALONE (nearest PPM star at 286.6 arcsec).
-118) Warning: BAC 7089 is ALONE (nearest PPM star at 299.5 arcsec).
-119) Warning: BAC 7203 is ALONE (nearest PPM star at 497.7 arcsec).
-120) Warning: BAC 7214 is ALONE (nearest PPM star at 211.2 arcsec).
-121) Warning: BAC 7264 is ALONE (nearest PPM star at 993.8 arcsec).
-122) Warning: BAC 7268 is ALONE (nearest PPM star at 253.9 arcsec).
-123) Warning: BAC 7347 is ALONE (nearest PPM star at 313.9 arcsec).
-124) Warning: BAC 7523 is ALONE (nearest PPM star at 549.0 arcsec).
-125) Warning: BAC 7576 is ALONE (nearest PPM star at 261.9 arcsec).
-126) Warning: BAC 7619 is ALONE (nearest PPM star at 217.0 arcsec).
-127) Warning: BAC 7938 is ALONE (nearest PPM star at 165.4 arcsec).
-128) Warning: BAC 7940 is ALONE (nearest PPM star at 247.4 arcsec).
-129) Warning: BAC 8042 is ALONE (nearest PPM star at 223.9 arcsec).
-130) Warning: BAC 8055 is ALONE (nearest PPM star at 179.8 arcsec).
-131) Warning: BAC 8089 is ALONE (nearest PPM star at 849.6 arcsec).
-132) Warning: BAC 8103 is ALONE (nearest PPM star at 324.6 arcsec).
-133) Warning: BAC 8164 is ALONE (nearest PPM star at 168.5 arcsec).
-134) Warning: BAC 8260 is ALONE (nearest PPM star at 178.6 arcsec).
+112) Warning: BAC 6793 is ALONE (nearest PPM star at 335.6 arcsec).
+113) Warning: BAC 6797 is ALONE (nearest PPM star at 134.6 arcsec).
+114) Warning: BAC 6898 is ALONE (nearest PPM star at 484.2 arcsec).
+115) Warning: BAC 6917 is ALONE (nearest PPM star at 234.4 arcsec).
+116) Warning: BAC 7003 is ALONE (nearest PPM star at 286.6 arcsec).
+117) Warning: BAC 7089 is ALONE (nearest PPM star at 299.5 arcsec).
+118) Warning: BAC 7203 is ALONE (nearest PPM star at 497.7 arcsec).
+119) Warning: BAC 7214 is ALONE (nearest PPM star at 211.2 arcsec).
+120) Warning: BAC 7264 is ALONE (nearest PPM star at 993.8 arcsec).
+121) Warning: BAC 7268 is ALONE (nearest PPM star at 253.9 arcsec).
+122) Warning: BAC 7347 is ALONE (nearest PPM star at 313.9 arcsec).
+123) Warning: BAC 7523 is ALONE (nearest PPM star at 549.0 arcsec).
+124) Warning: BAC 7576 is ALONE (nearest PPM star at 261.9 arcsec).
+125) Warning: BAC 7619 is ALONE (nearest PPM star at 217.0 arcsec).
+126) Warning: BAC 7938 is ALONE (nearest PPM star at 165.4 arcsec).
+127) Warning: BAC 7940 is ALONE (nearest PPM star at 247.4 arcsec).
+128) Warning: BAC 8042 is ALONE (nearest PPM star at 223.9 arcsec).
+129) Warning: BAC 8055 is ALONE (nearest PPM star at 179.8 arcsec).
+130) Warning: BAC 8089 is ALONE (nearest PPM star at 849.6 arcsec).
+131) Warning: BAC 8103 is ALONE (nearest PPM star at 324.6 arcsec).
+132) Warning: BAC 8164 is ALONE (nearest PPM star at 168.5 arcsec).
+133) Warning: BAC 8260 is ALONE (nearest PPM star at 178.6 arcsec).
 Available BAC stars = 8377
 Stars from BAC identified with PPM = 8205
 RSME of distance (arcsec) = 10.62  among a total of 8205 stars
-Stars not identified with PPM nor GSC = 134
+Stars not identified with PPM nor GSC = 133
 
 ***************************************
 Check references between USNO and BD/BAC/OA...

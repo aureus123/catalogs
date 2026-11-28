@@ -191,7 +191,7 @@ Perform comparison between GC and PPM/CD/CPD...
      Register GC 29525: mag = 6.8, RA = 21h26m59s47, DE = 01°22'29''1 (pag 562) 
   Note: nearest PPM 709115 at 280.3 arcsec.
   Note: no CD/CPD coverage for stars below 18°.
-Stars from GC identified with PPM = 31734, GSC-PPM = 594, CD = 28439 and CPD = 28933
+Stars from GC identified with PPM = 31734, GSC-PPM = 595, CD = 28439 and CPD = 28933
 RSME of distance (arcsec) = 1.94  among a total of 31734 stars
 RSME of visual magnitude = 0.42343  among a total of 27848 stars
 Errors logged = 59

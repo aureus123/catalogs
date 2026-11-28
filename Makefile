@@ -7,6 +7,15 @@ CCOPT = -Wall
 CCFLAGS = -O2
 CCLNFLAGS = -L wcstools-3.9.7/libwcs/ -lwcs
 
+# GSC support: enabled only when the GSC catalog is present in the gsc folder.
+# Otherwise the tools are compiled without GSC searches (see find_gsc.cpp).
+ifneq ($(wildcard gsc/bin/regions.bin),)
+GSC_FLAGS = -DWITH_GSC -DGSC_DIR=\"$(CURDIR)/gsc\"
+endif
+
+# .gsc_flags records the GSC_FLAGS used, so find_gsc.o is rebuilt when they change
+$(shell echo '$(GSC_FLAGS)' | cmp -s - .gsc_flags || echo '$(GSC_FLAGS)' > .gsc_flags)
+
 all: compare_ppm compare_agk compare_cpd compare_ppm_bd cross_north cross_south cross_gc compare_sd compare_cd gen_tycho2_north gen_tycho2_south gen_tycho2_south_alt mag_cd mag_bd transform cross_txt
 
 transform: transform.o misc.o
@@ -129,11 +138,14 @@ trig.o: trig.cpp
 misc.o: misc.cpp
 	$(CC) $(CCFLAGS) -c $<
 
-find_gsc.o: find_gsc.cpp
-	$(CC) $(CCFLAGS) -c $<
+find_gsc.o: find_gsc.cpp find_gsc.h .gsc_flags
+	$(CC) $(CCFLAGS) $(GSC_FLAGS) -c $<
+ifeq ($(GSC_FLAGS),)
+	@echo "Note: GSC catalog not found in gsc/ - tools compiled without GSC searches"
+endif
 
 .PHONY: clean
 
 clean:
-	rm -f *.o
+	rm -f *.o .gsc_flags
 	rm -f compare_ppm compare_agk compare_cpd compare_ppm_bd cross_north cross_south cross_gc compare_sd compare_cd find_coord find_coord2000 mag_cd mag_bd cross_txt
