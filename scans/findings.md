@@ -2320,6 +2320,21 @@ For ZC 8h 1308 and 8h 3084, the nearest GSC objects are GSC 7673-2604
 "non-star"). Neither identification is credible: both objects are about 5 magnitudes fainter than
 the ZC stars, and the second is also too far away.
 
+### 46c. The two ZC stars in `results/cross/zc_unidentified.csv`
+
+`cross_south` lists two ZC stars that have a GSC match but no PPM, CD or CPD star. Both get
+their ZC number from the GC scans, and both GC references agree with the ZC print:
+
+| ZC | GC (RNAO XIV) | ZC print (Zona, No.) | Identification |
+|---|---|---|---|
+| 11h 3707 | 16399, mag. 10 (p. 322) | VII p. 393: 9½, 11h54m8.51s −59°59′47.4″ (624, 169) | TYC 8974-429-1 = IRAS 11579-6024 (M1/3, V 10.2) |
+| 12h 2395 | 17405, mag. 9, "red" (p. 340) | VIII p. 27: 9, 12h40m7.26s −59°0′40.1″ (235, 15), "red" | TYC 8659-1394-1 = DY Cru |
+
+Both are very red stars (B_T − V_T = 2.6 and 6.5), which explains why they are missing from
+the photographic CPD. Neither appears in the CD either. DY Cru is the carbon star 2.4′ from
+β Cru; in Zone 235 it is the star just before β Cru (235/16). Neither is an error in the books
+or in our files.
+
 # Klein's Star Atlas (1888) — catalogue of remarkable objects → cat/klein.txt
 
 Source: `~/Desktop/Catalogos/klein_star_atlas.pdf` (162 PDF pages, English edition 1888, translated
