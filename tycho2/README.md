@@ -24,7 +24,7 @@ In southern hemisphere, we have stars from:
 - All Cape Photographic Durchmusterung stars (*CPD*)
 
 For the northern hemisphere, there are 942 UA, 25925 Lal, 1922 U, 9152 WB, 17915 OA and 238212 BD stars summarizing 294068 identifications.
-For the southern hemisphere, there are 6596 UA, 9557 Lal, 5371 L, 18355 GC, 4639 ZC, 10919 OA, 924 U, 8890 G, 8452 WB, 4388 BD, 103978 SD, 469626 CD and 74015 CPD stars summarizing 725710 identifications.
+For the southern hemisphere, there are 6615 UA, 9559 Lal, 5374 L, 18343 GC, 4639 ZC, 10922 OA, 924 U, 8889 G, 8455 WB, 4388 BD, 103967 SD, 469633 CD and 74015 CPD stars summarizing 725723 identifications.
 
 ### Shortcomings of the current approach
 
