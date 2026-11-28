@@ -498,6 +498,12 @@ int main(int argc, char** argv) {
             pmDecl /= 1000 * 3600; /* conversion de mas/yr a grados/yr (juliano) */
         }
 
+        /* llevar la posición observada a la época 2000.0: wcsconp (J2000 -> B1950 con
+         * mov. propio) ignora la época de entrada ep1 y asume que la posición está en 2000.0 */
+        RA += (2000.0 - epoch) * pmRA;
+        Decl += (2000.0 - epoch) * pmDecl;
+        epoch = 2000.0;
+
         // printf("TYC %d-%d-%d: RA = %f, Decl = %f, pmRA = %f, pmDecl = %f, epoch = %f\n", tyc1Ref, tyc2Ref, tyc3Ref, RA, Decl, pmRA, pmDecl, epoch);
 
         /* convertir a 2000.0 (B1950) ya que las PPM fueron también convertidas ahí */
